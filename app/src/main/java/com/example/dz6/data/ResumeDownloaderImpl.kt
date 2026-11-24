@@ -40,11 +40,12 @@ class ResumeDownloaderImpl(private val context: Context) : ResumeDownloader {
                 openDownloaded(id)
             }
         }
-        // ACTION_DOWNLOAD_COMPLETE — системный broadcast, на Android 14+ флаг обязателен
+        // Флаг обязателен на Android 14+. Ресивер нужен только нам, поэтому NOT_EXPORTED;
+        // системный broadcast DownloadManager всё равно доставляется (его шлёт система)
         ContextCompat.registerReceiver(
             context, receiver,
             IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE),
-            ContextCompat.RECEIVER_EXPORTED
+            ContextCompat.RECEIVER_NOT_EXPORTED
         )
     }
 
